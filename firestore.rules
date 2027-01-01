@@ -13,9 +13,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && (
-        request.auth.token.email.lower() == "villanvillan073@gmail.com"
-      );
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email.lower() == "forwebdeepak@gmail.com";
     }
 
     function incoming() {
