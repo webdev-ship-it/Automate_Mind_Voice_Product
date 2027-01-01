@@ -14,8 +14,7 @@
  */
 
 import { Request, Response } from 'express';
-import { collection, getDocs, limit, query } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { collection, getDocs, limit, query, db } from '../config/firestore';
 import {
   SiteConfig,
   loadSites,

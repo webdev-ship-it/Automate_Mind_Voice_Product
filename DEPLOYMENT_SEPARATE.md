@@ -159,7 +159,7 @@ printf "re_YOUR_RESEND_API_KEY" | gcloud secrets create RESEND_API_KEY --data-fi
 
 Cloud Run Buildpacks reads `server/package.json` (`build` / `gcp-build` + `start`) with **zero Dockerfile**, supports **60-minute persistent WebSockets**, and uses `--session-affinity`.
 
-> **Important:** Because `--source server` uploads only the `server/` directory (without root `firebase-applet-config.json`), include `FIREBASE_API_KEY` and `FIREBASE_APP_ID` in `--set-env-vars` below so Firebase initialization works cleanly. (`server/.gcloudignore` already excludes `data/` and `.env*`.)
+> **Important:** The backend uses `firebase-admin/firestore` with Application Default Credentials, so it does not need the public Firebase web API key or App ID. Grant the Cloud Run runtime service account `roles/datastore.user` and `roles/secretmanager.secretAccessor`; Admin SDK access bypasses Firestore security rules.
 
 ```bash
 cd server
@@ -236,9 +236,4 @@ Each agent's `data-site-id` matches its document ID in Firestore `sites/{id}` (a
 
 ## 🔒 Part 8: Post-Export Firestore Security Rules Note
 
-Right now, the backend server uses the **client Firestore SDK** (for zero-IAM compatibility inside AI Studio) while API endpoints enforce single-admin Google ID token verification via `firebase-admin/auth` (`verifyIdToken()`). Because of that architecture, `firestore.rules` permits read/schema-validated write access for backend operations.
-
-**Recommended hardening when running exclusively on your own GCP project:**
-1. Move backend Firestore reads/writes to **`firebase-admin/firestore`** (using Cloud Run's default service account or IAM role on your GCP project).
-2. Review and tighten `firestore.rules` to lock down `settings`, `leads`, `aiLogs`, and write operations on `sites`/`presets` exclusively to `isAdmin()` (so browsers cannot read private settings or leads directly from Firestore).
-3. Test thoroughly with your admin account and an embedded client widget after deploying updated rules.
+The backend uses **`firebase-admin/firestore`**, so its server-side reads and writes bypass Firestore rules. Grant the Cloud Run runtime service account `roles/datastore.user`. Direct browser access is governed by `firestore.rules`; keep private collections closed and restrict admin-only operations to the verified administrator account. Confirm the configured administrator email in the rules before deploying them.

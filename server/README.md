@@ -29,7 +29,7 @@
 - **Web Framework**: Express.js 4.21+.
 - **WebSocket Server**: `ws` (RFC 6455 compliant lightweight WebSocket implementation).
 - **Official AI SDK**: `@google/genai` (Google GenAI TypeScript SDK v2.4+).
-- **Database**: Google Cloud Firestore via `firebase/firestore` (env-overridable with fallback to `firebase-applet-config.json`).
+- **Database**: Google Cloud Firestore via `firebase-admin/firestore`; local development uses Application Default Credentials (ADC), and Cloud Run uses its runtime service account.
 - **Email Delivery**: **Resend** (`resend` SDK) with automatic caller `Reply-To` headers and Firestore-persisted Global Settings overrides.
 - **Environment & Build**: `dotenv` + `esbuild` ESM bundler (`dist/index.mjs`) for zero-Dockerfile Google Cloud Run Buildpacks deployment.
 
@@ -46,7 +46,7 @@ server/
 ├── index.ts                      # Master entry point, HTTP server, attaches LiveVoiceService
 ├── config/
 │   ├── env.ts                    # Dynamic PORT, ADMIN_EMAIL, GLOBAL_DAILY_CALL_CAP, Tier 3 models & Resend
-│   └── firebase.ts               # Env-first Firestore connector with firebase-applet-config.json fallback
+│   └── firebase.ts               # Admin Firestore connector configured by project and database IDs
 ├── middleware/
 │   └── auth.ts                   # Zero-IAM Firebase Admin verifyIdToken() single-admin guard
 ├── controllers/
@@ -104,6 +104,7 @@ server/
      - **Standalone / Two-Terminal Mode (`STANDALONE_BACKEND=true`)**: Serves pure API + WebSocket endpoints on port `3000` with JSON health info at `/`.
      - **Production (`isProd`)**: Serves compiled static assets from `dist/` if present; if deployed in decoupled backend mode without `dist/`, root `/` delivers a healthy JSON API service status.
    - Binds to `0.0.0.0:${PORT}` where `PORT` defaults to 3000 or the cloud platform's assigned port.
+     - Firestore access uses the Firebase Admin SDK and bypasses Firestore rules. Grant the Cloud Run runtime service account `roles/datastore.user`; local development needs ADC credentials with equivalent access.
 
 ---
 

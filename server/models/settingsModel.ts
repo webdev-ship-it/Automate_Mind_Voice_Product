@@ -10,8 +10,7 @@
 
 import path from 'path';
 import fs from 'fs';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { doc, getDoc, setDoc, db } from '../config/firestore';
 import { getEnvAiDefaults } from '../config/env';
 import {
   GlobalAiFallbackConfig,
@@ -73,7 +72,7 @@ export async function syncGlobalSettingsWithFirestore(): Promise<void> {
     const docRef = doc(db, 'settings', 'global');
     const snap = await getDoc(docRef);
 
-    if (snap.exists()) {
+    if (snap.exists) {
       cachedSettings = snap.data() as GlobalSettings;
       saveGlobalSettingsToFile(cachedSettings);
       console.log('[Settings] Global settings loaded from Firestore.');

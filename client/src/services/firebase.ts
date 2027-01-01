@@ -34,8 +34,7 @@ const activeFirebaseConfig = {
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || rawFirebaseConfig.authDomain,
   firestoreDatabaseId:
     import.meta.env.VITE_FIREBASE_DATABASE_ID ||
-    (rawFirebaseConfig as any).firestoreDatabaseId ||
-    'ai-studio-automatemindreal-201e9870-c186-4ed7-8043-fc35ca0efca1',
+    '(default)',
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || rawFirebaseConfig.storageBucket,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || rawFirebaseConfig.messagingSenderId,
 };

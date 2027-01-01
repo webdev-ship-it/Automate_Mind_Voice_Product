@@ -20,8 +20,7 @@
 import path from 'path';
 import fs from 'fs';
 import { Resend } from 'resend';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { doc, getDoc, setDoc, db } from '../config/firestore';
 import {
   RESEND_API_KEY as ENV_RESEND_KEY,
   RESEND_FROM_EMAIL as ENV_FROM_EMAIL,
@@ -117,7 +116,7 @@ export async function syncResendWithFirestore(): Promise<void> {
   try {
     const docRef = doc(db, 'settings', 'resend');
     const snap = await getDoc(docRef);
-    if (snap.exists()) {
+    if (snap.exists) {
       const data = snap.data() as ResendStoredConfig;
       if (data && typeof data === 'object') {
         cachedResendConfig = { ...data, id: 'resend' };

@@ -17,7 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 import { db } from '../config/firebase';
-import { doc, getDocs, setDoc, deleteDoc, collection, query, limit, where, writeBatch } from 'firebase/firestore';
+import { doc, getDocs, setDoc, deleteDoc, collection, query, limit, where, writeBatch } from '../config/firestore';
 
 export interface TranscriptEntry {
   speaker: 'caller' | 'agent';

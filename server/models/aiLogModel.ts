@@ -23,8 +23,8 @@ import {
   orderBy,
   limit,
   writeBatch,
-} from 'firebase/firestore';
-import { db } from '../config/firebase';
+  db,
+} from '../config/firestore';
 
 export const AI_LOG_MAX_ENTRIES = 200;
 const AI_LOGS_CACHE_TTL_MS = 2 * 60 * 1000;

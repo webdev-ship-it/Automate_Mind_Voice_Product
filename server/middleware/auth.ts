@@ -13,18 +13,11 @@
  */
 
 import { Request, Response, NextFunction } from 'express';
-import { initializeApp, getApps, getApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { firebaseConfig } from '../config/firebase';
+import { firebaseAdminApp } from '../config/firebase';
 import { isAllowedAdminEmail } from '../config/env';
 
-// Guarded initialization using projectId only — verifyIdToken requires NO IAM role.
-const adminApp =
-  getApps().length === 0
-    ? initializeApp({ projectId: firebaseConfig.projectId })
-    : getApp();
-
-const adminAuth = getAuth(adminApp);
+const adminAuth = getAuth(firebaseAdminApp);
 
 export interface AuthenticatedAdminRequest extends Request {
   adminUser?: {

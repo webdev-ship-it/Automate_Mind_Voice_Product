@@ -41,7 +41,7 @@ export function getDbStatus(_req: Request, res: Response): void {
     database: 'firestore',
     provider: 'Google Cloud Firestore',
     projectId: firebaseConfig.projectId,
-    databaseId: (firebaseConfig as any).firestoreDatabaseId,
+    databaseId: firebaseConfig.firestoreDatabaseId,
     collections: ['sites', 'presets', 'settings', 'leads', 'aiLogs'],
     sitesCount: loadSites().length,
   });

@@ -16,7 +16,7 @@
 
 import path from 'path';
 import fs from 'fs';
-import { collection, doc, getDocs, setDoc, deleteDoc, query, limit } from 'firebase/firestore';
+import { collection, doc, getDocs, setDoc, deleteDoc, query, limit } from '../config/firestore';
 import { db, firebaseConfig } from '../config/firebase';
 import { seedPresetsIfEmpty } from './presetModel';
 import { syncGlobalSettingsWithFirestore } from './settingsModel';
@@ -271,7 +271,7 @@ export async function syncWithFirestore(): Promise<void> {
     lastSitesSyncAt = Date.now();
     saveSitesToFile(cachedSites);
     isFirestoreSynced = true;
-    console.log(`[SiteModel] Firestore synced with DB ${(firebaseConfig as any).firestoreDatabaseId}. Total client agents: ${cachedSites.length}`);
+    console.log(`[SiteModel] Firestore synced with DB ${firebaseConfig.firestoreDatabaseId}. Total client agents: ${cachedSites.length}`);
   } catch (err) {
     console.warn('[SiteModel] Firestore initial sync encountered an error; using local file store:', err);
     cachedSites = loadSitesFromFile();

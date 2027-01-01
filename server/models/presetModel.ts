@@ -17,8 +17,7 @@
  * Architecture Role: Data Model & Persistence (MVC Model Layer)
  */
 
-import { collection, getDocs, doc, setDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { collection, getDocs, doc, setDoc, db } from '../config/firestore';
 
 export interface PresetDsp {
   bass: number;
