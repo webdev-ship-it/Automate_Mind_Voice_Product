@@ -1,0 +1,6 @@
+{
+  "name": "AutomateMind Real-Time AI Voice Engine",
+  "description": "Production-ready real-time AI voice agent platform powered by Gemini Live API, featuring vocal DSP customization, low-latency audio streaming, and embeddable widget SDK.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutomateMind Real-Time AI Voice Engine</title>
+    <meta name="description" content="Production-ready real-time AI voice agent platform powered by Gemini Live API, featuring vocal DSP customization, low-latency audio streaming, and embeddable widget SDK." />
+    <meta property="og:title" content="AutomateMind Real-Time AI Voice Engine" />
+    <meta property="og:description" content="Production-ready real-time AI voice agent platform powered by Gemini Live API, featuring vocal DSP customization, low-latency audio streaming, and embeddable widget SDK." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zm5.3 7.7a1 1 0 0 0-2 0 4.3 4.3 0 0 1-8.6 0 1 1 0 0 0-2 0 6.3 6.3 0 0 0 5.3 6.22V19h-2a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.08a6.3 6.3 0 0 0 5.3-6.22z'/></svg>" />
+    <script>
+      // Suppress harmless Vite dev HMR WebSocket connection notices in cloud iframe preview
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event.reason && String(event.reason?.message || event.reason).includes('WebSocket')) {
+          event.preventDefault();
+        }
+      });
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

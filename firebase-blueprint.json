@@ -1,0 +1,311 @@
+{
+  "entities": {
+    "Site": {
+      "title": "Site",
+      "description": "Voice agent configuration and vocal profile",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique site identifier",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Agent configuration display name",
+          "maxLength": 100
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Business or website name",
+          "maxLength": 100
+        },
+        "agentName": {
+          "type": "string",
+          "description": "Voice assistant name",
+          "maxLength": 60
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Core purpose and responsibilities",
+          "maxLength": 1000
+        },
+        "systemInstructions": {
+          "type": "string",
+          "description": "System directives for the voice model",
+          "maxLength": 4000
+        },
+        "faq": {
+          "type": "string",
+          "description": "Business knowledge base and Q&A",
+          "maxLength": 4000
+        },
+        "welcomeGreeting": {
+          "type": "string",
+          "description": "Opening greeting spoken on call start",
+          "maxLength": 300
+        },
+        "closingGreeting": {
+          "type": "string",
+          "description": "Parting greeting spoken on call end",
+          "maxLength": 300
+        },
+        "language": {
+          "type": "string",
+          "description": "Spoken language code",
+          "maxLength": 20
+        },
+        "voice": {
+          "type": "string",
+          "description": "Prebuilt voice name",
+          "enum": [
+            "Kore",
+            "Fenrir",
+            "Puck",
+            "Zephyr",
+            "Charon"
+          ]
+        },
+        "maxCallDurationMinutes": {
+          "type": "number",
+          "description": "Maximum call length in minutes"
+        },
+        "silenceFollowupEnabled": {
+          "type": "boolean",
+          "description": "Whether silence watchdog is active"
+        },
+        "silenceTimeoutSeconds": {
+          "type": "number",
+          "description": "Seconds of silence before prompter checks in"
+        },
+        "silenceFollowupMode": {
+          "type": "string",
+          "description": "Mode for silence check-ins",
+          "maxLength": 20
+        },
+        "silenceClosingMessage": {
+          "type": "string",
+          "description": "Closing message after multiple silences",
+          "maxLength": 400
+        },
+        "silenceFollowupPrompt": {
+          "type": "string",
+          "description": "Custom prompt text for silence follow-up",
+          "maxLength": 300
+        },
+        "rateLimitPerMinute": {
+          "type": "number",
+          "description": "Rate limit per origin per minute"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether agent accepts live calls"
+        },
+        "preset": {
+          "type": "string",
+          "description": "Active DSP vocal preset name",
+          "maxLength": 50
+        },
+        "dsp": {
+          "type": "object",
+          "description": "DSP equalization parameters"
+        },
+        "widgetConfig": {
+          "type": "object",
+          "description": "Widget visual customizations and CSS overrides"
+        },
+        "customApiKey": {
+          "type": "string",
+          "description": "Optional Tier 1 primary Gemini API key",
+          "maxLength": 256
+        },
+        "model": {
+          "type": "string",
+          "description": "Tier 1 primary Gemini Live model",
+          "maxLength": 80
+        },
+        "fallbackApiKey": {
+          "type": "string",
+          "description": "Optional Tier 2 backup Gemini API key for this agent",
+          "maxLength": 256
+        },
+        "fallbackModel": {
+          "type": "string",
+          "description": "Optional Tier 2 backup Gemini Live model for this agent",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "businessName",
+        "agentName",
+        "welcomeGreeting",
+        "closingGreeting",
+        "voice",
+        "enabled"
+      ]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global application and engine settings",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Setting document identifier",
+          "maxLength": 64
+        },
+        "geminiApiKey": {
+          "type": "string",
+          "description": "Global Tier 3 Fallback Gemini API key",
+          "maxLength": 256
+        },
+        "geminiLiveModel": {
+          "type": "string",
+          "description": "Optional global Tier 3 Live Voice fallback model override",
+          "maxLength": 80
+        },
+        "geminiTtsModel": {
+          "type": "string",
+          "description": "Optional global Tier 3 TTS fallback model override",
+          "maxLength": 80
+        },
+        "geminiTextModel": {
+          "type": "string",
+          "description": "Optional global Tier 3 Text/Test fallback model override",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Author of update",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Preset": {
+      "title": "Preset",
+      "description": "Vocal equalization tuning preset",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Preset identifier",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Preset display name",
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of tonal characteristics",
+          "maxLength": 300
+        },
+        "dsp": {
+          "type": "object",
+          "description": "DSP slider values"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dsp"
+      ]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Real-time captured caller lead and contact info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "siteId": { "type": "string", "maxLength": 64 },
+        "agentName": { "type": "string", "maxLength": 60 },
+        "businessName": { "type": "string", "maxLength": 100 },
+        "callerName": { "type": "string", "maxLength": 100 },
+        "callerPhone": { "type": "string", "maxLength": 40 },
+        "callerEmail": { "type": "string", "maxLength": 120 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "urgency": { "type": "string", "enum": ["high", "medium", "standard"] },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "keyNotes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "converted", "archived"] },
+        "emailSentTo": { "type": "string", "maxLength": 120 },
+        "emailSentAt": { "type": "string", "format": "date-time" },
+        "emailStatus": { "type": "string", "enum": ["sent", "failed", "not_configured"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "siteId", "topic", "summary", "status", "createdAt"]
+    },
+    "AiLog": {
+      "title": "AiLog",
+      "description": "Compact, secret-free AI execution and fallback log entry (auto-capped at 200)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "feature": { "type": "string", "enum": ["live_voice", "tts_preview", "key_test", "helper"] },
+        "siteId": { "type": "string", "maxLength": 64 },
+        "agentName": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["success", "fallback_success", "failed"] },
+        "finalTier": { "type": "string", "enum": ["primary", "agent_backup", "global_override", "global_env", "none"] },
+        "finalModel": { "type": "string", "maxLength": 80 },
+        "maskedKeyUsed": { "type": "string", "maxLength": 32 },
+        "latencyMs": { "type": "number" },
+        "attempts": { "type": "array", "maxItems": 3 }
+      },
+      "required": ["id", "timestamp", "feature", "status", "finalTier"]
+    }
+  },
+  "firestore": {
+    "/sites/{siteId}": {
+      "schema": "Site",
+      "description": "Collection of configured voice agent sites"
+    },
+    "/settings/{settingId}": {
+      "schema": "Settings",
+      "description": "Global application configuration and Tier 3 fallback keys/models"
+    },
+    "/presets/{presetId}": {
+      "schema": "Preset",
+      "description": "Collection of vocal tuning presets"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Real-time caller leads captured during live voice conversations"
+    },
+    "/aiLogs/{logId}": {
+      "schema": "AiLog",
+      "description": "Bounded AI key and model fallback monitoring logs (max 200 entries)"
+    }
+  }
+}

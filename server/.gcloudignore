@@ -1,0 +1,8 @@
+# Cloud Run Buildpacks ignore rules (zero-Dockerfile deployment)
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+data/

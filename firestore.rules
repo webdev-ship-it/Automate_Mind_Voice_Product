@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default Deny All Catch-all Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Security Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email.lower() == "villanvillan073@gmail.com"
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSite(data) {
+      return data.id is string && data.id.size() <= 64 &&
+             data.name is string && data.name.size() > 0 &&
+             data.businessName is string && data.businessName.size() > 0 &&
+             data.voice in ['Kore', 'Fenrir', 'Puck', 'Zephyr', 'Charon'] &&
+             data.enabled is bool;
+    }
+
+    function isValidPreset(data) {
+      return data.id is string && data.id.size() <= 64 &&
+             data.name is string && data.name.size() > 0 &&
+             data.dsp is map;
+    }
+
+    function isValidSetting(data) {
+      return !('id' in data) || (data.id is string && data.id.size() <= 64);
+    }
+
+    function isValidAiLog(data) {
+      return data.id is string && data.id.size() > 0 && data.id.size() <= 64 &&
+             data.timestamp is string && data.timestamp.size() <= 64 &&
+             data.feature in ['live_voice', 'tts_preview', 'key_test', 'helper'] &&
+             data.status in ['success', 'fallback_success', 'failed'] &&
+             data.finalTier in ['primary', 'agent_backup', 'global_override', 'global_env', 'none'] &&
+             (!('attempts' in data) || (data.attempts is list && data.attempts.size() <= 3));
+    }
+
+    // Sites Collection: Public read for caller widgets; all writes require an admin.
+    match /sites/{siteId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(siteId) && isValidSite(incoming());
+      allow update: if isAdmin() && isValidId(siteId) && isValidSite(incoming());
+      allow delete: if isAdmin() && isValidId(siteId);
+    }
+
+    // Presets Collection: Public read; all writes require an admin.
+    match /presets/{presetId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && isValidId(presetId) && isValidPreset(incoming());
+      allow update: if isAdmin() && isValidId(presetId) && isValidPreset(incoming());
+      allow delete: if isAdmin() && isValidId(presetId);
+    }
+
+    // Settings Collection: Private admin configuration.
+    match /settings/{settingId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidId(settingId) && isValidSetting(incoming());
+      allow update: if isAdmin() && isValidId(settingId) && isValidSetting(incoming());
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    // System Collection: Private by default.
+    match /system/{docId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Leads Collection: Private admin data.
+    match /leads/{leadId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(leadId);
+      allow delete: if isAdmin() && isValidId(leadId);
+    }
+
+    // AI Logs Collection: Private admin monitoring data.
+    match /aiLogs/{logId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(logId) && isValidAiLog(incoming());
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+  }
+}
