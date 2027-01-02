@@ -1,0 +1,16 @@
+ DEPLOYMENT_SEPARATE.md                 |  9 [32m++[m[31m---[m
+ client/src/services/firebase.ts        |  3 [32m+[m[31m-[m
+ server/.env.example                    | 12 [32m+++[m[31m----[m
+ server/README.md                       |  5 [32m+[m[31m--[m
+ server/config/firebase.ts              | 64 [32m+++++[m[31m-----------------------------[m
+ server/config/firestore.ts             | 58 [32m++++++++++++++++++++++++++++++[m
+ server/controllers/siteController.ts   |  3 [32m+[m[31m-[m
+ server/controllers/systemController.ts |  2 [32m+[m[31m-[m
+ server/middleware/auth.ts              | 11 [32m++[m[31m----[m
+ server/models/aiLogModel.ts            |  4 [32m+[m[31m--[m
+ server/models/leadModel.ts             |  2 [32m+[m[31m-[m
+ server/models/presetModel.ts           |  3 [32m+[m[31m-[m
+ server/models/settingsModel.ts         |  5 [32m++[m[31m-[m
+ server/models/siteModel.ts             |  4 [32m+[m[31m--[m
+ server/services/resendService.ts       |  5 [32m++[m[31m-[m
+ 15 files changed, 93 insertions(+), 97 deletions(-)
